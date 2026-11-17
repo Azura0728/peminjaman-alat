@@ -68,8 +68,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 });
 
 //petugas
-Route::middleware(['auth', 'role:petugas,admin'])->prefix('petugas')->name('petugas.')->group(function () {
+Route::middleware(['auth', 'role:petugas'])->prefix('petugas')->name('petugas.')->group(function () {
     Route::get('/dashboard', [PetugasController::class, 'dashboard'])->name('dashboard');
+    Route::get('/laporan', [PetugasController::class, 'laporan'])->name('laporan.index');
 
     // Persetujuan Peminjaman
     Route::get('/peminjaman', [PetugasController::class, 'indexPeminjaman'])->name('peminjaman.index');
@@ -80,8 +81,6 @@ Route::middleware(['auth', 'role:petugas,admin'])->prefix('petugas')->name('petu
     Route::get('/pengembalian', [PetugasController::class, 'indexPengembalian'])->name('pengembalian.index');
     Route::post('/pengembalian/{peminjamanId}/proses', [PetugasController::class, 'prosesPengembalian'])->name('pengembalian.proses');
     
-    // Cetak Laporan (baru)
-    Route::get('/laporan', [PetugasController::class, 'laporan'])->name('laporan.index');
 });
 
 
@@ -99,6 +98,7 @@ Route::middleware(['auth', 'role:peminjam'])->prefix('peminjam')->name('peminjam
 Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfilController::class, 'edit'])->name('profil.edit');
     Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
+    Route::delete('/profil/foto', [ProfilController::class, 'resetFoto'])->name('profil.foto.reset');
 });
 
 // Route Tamu (Belum Login)

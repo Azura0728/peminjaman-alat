@@ -15,7 +15,7 @@
         <div class="p-5 border-b border-gray-200 bg-gray-50 flex justify-between items-center gap-4">
             <h3 class="text-lg font-bold text-gray-800">Daftar Peminjaman</h3>
             <form action="{{ route('admin.pengembalian.menunggu') }}" method="GET" class="flex">
-                <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama peminjam..." class="px-3 py-2 text-sm border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama, ID user, atau email..." class="px-3 py-2 text-sm border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <button type="submit" class="bg-gray-800 hover:bg-gray-900 text-white px-4 py-2 text-sm font-semibold rounded-r-lg">Cari</button>
             </form>
         </div>
@@ -27,14 +27,22 @@
                 <tbody class="text-gray-700 text-sm">
                     @forelse($peminjamanAktif as $item)
                         <tr class="hover:bg-gray-50 transition">
-                            <td class="py-3 px-4 border-b font-medium">{{ $item->user->name ?? '-' }}</td>
+                            <td class="py-3 px-4 border-b">
+                                @if($item->user)
+                                    <span class="block font-medium">{{ $item->user->name }}</span>
+                                    <span class="mt-1 block text-xs text-gray-500">ID User: #{{ $item->user->id }}</span>
+                                    <span class="block text-xs text-gray-500">{{ $item->user->email }}</span>
+                                @else
+                                    <span class="font-medium">-</span>
+                                @endif
+                            </td>
                             <td class="py-3 px-4 border-b">@foreach($item->detailPinjams as $d)<span class="text-xs bg-gray-200 px-1.5 py-0.5 rounded">{{ $d->alat->nama_alat ?? '-' }} ({{ $d->jumlah }} pcs)</span>@endforeach</td>
                             <td class="py-3 px-4 border-b">{{ $item->tgl_kembali_plan }}</td>
                             <td class="py-3 px-4 border-b">
                                 <button type="button" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded text-xs font-semibold" onclick="document.getElementById('modal-{{ $item->id }}').classList.remove('hidden')">Proses Pengembalian</button>
                                 <div id="modal-{{ $item->id }}" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50">
                                     <div class="bg-white rounded-lg shadow-lg p-6 w-96">
-                                        <h4 class="font-bold text-gray-800 mb-4">Pengembalian - {{ $item->user->name ?? '-' }}</h4>
+                                        <h4 class="font-bold text-gray-800 mb-4">Pengembalian - {{ $item->user->name ?? '-' }} @if($item->user) (ID User: #{{ $item->user->id }}) @endif</h4>
                                         <form action="{{ route('admin.pengembalian.proses', $item->id) }}" method="POST">
                                             @csrf
                                             <div class="mb-3"><label class="block text-sm font-semibold text-gray-700 mb-1">Kondisi Alat</label><select name="kondisi_kembali" class="w-full px-3 py-2 border border-gray-300 rounded-lg" required><option value="Baik">Baik</option><option value="Rusak Ringan">Rusak Ringan</option><option value="Rusak Berat">Rusak Berat</option><option value="Hilang">Hilang</option></select></div>

@@ -29,7 +29,7 @@ class AuthController extends Controller
 
             // Redirect berdasarkan Role sesuai matriks Anda
             if ($user->role === 'admin') {
-                return redirect()->route('admin.dashboard');
+                return redirect()->route('admin.dashboard')->with('welcome', true);
             } elseif ($user->role === 'petugas') {
                 return redirect()->route('petugas.dashboard');
             } elseif ($user->role === 'peminjam') {

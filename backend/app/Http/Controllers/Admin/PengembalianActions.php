@@ -18,13 +18,19 @@ trait PengembalianActions
 
     public function indexMenungguPengembalian(Request $request)
     {
-        $search = $request->input('search');
+        $search = trim((string) $request->input('search', ''));
 
         $peminjamanAktif = Peminjaman::with(['user', 'detailPinjams.alat'])
             ->where('status', 'dipinjam')
-            ->when($search, function ($query, $search) {
+            ->when($search !== '', function ($query) use ($search) {
                 return $query->whereHas('user', function ($q) use ($search) {
-                    $q->where('name', 'like', "%{$search}%");
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%");
+
+                    $userId = ltrim($search, '#');
+                    if (ctype_digit($userId)) {
+                        $q->orWhere('id', (int) $userId);
+                    }
                 });
             })
             ->latest()
@@ -36,13 +42,19 @@ trait PengembalianActions
 
     public function indexRiwayatPengembalian(Request $request)
     {
-        $search = $request->input('search');
+        $search = trim((string) $request->input('search', ''));
 
         $pengembalians = Pengembalian::with(['peminjaman.user', 'peminjaman.detailPinjams.alat', 'petugas'])
-            ->when($search, function ($query, $search) {
+            ->when($search !== '', function ($query) use ($search) {
                 return $query->where(function ($query) use ($search) {
                     $query->whereHas('peminjaman.user', function ($q) use ($search) {
-                        $q->where('name', 'like', "%{$search}%");
+                        $q->where('name', 'like', "%{$search}%")
+                            ->orWhere('email', 'like', "%{$search}%");
+
+                        $userId = ltrim($search, '#');
+                        if (ctype_digit($userId)) {
+                            $q->orWhere('id', (int) $userId);
+                        }
                     })->orWhere('kondisi_kembali', 'like', "%{$search}%");
                 });
             })

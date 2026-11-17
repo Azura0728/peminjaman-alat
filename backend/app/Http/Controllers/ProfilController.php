@@ -46,4 +46,21 @@ class ProfilController extends Controller
 
         return redirect()->route('profil.edit')->with('success', 'Profil berhasil diperbarui.');
     }
+
+    public function resetFoto()
+    {
+        $user = Auth::user();
+
+        if ($user->foto && str_starts_with($user->foto, 'storage/profil/')) {
+            $fotoPath = public_path('storage/profil/' . basename($user->foto));
+
+            if (is_file($fotoPath) && !unlink($fotoPath)) {
+                return redirect()->route('profil.edit')->with('error', 'Foto profil gagal dihapus.');
+            }
+        }
+
+        $user->update(['foto' => null]);
+
+        return redirect()->route('profil.edit')->with('success', 'Foto profil berhasil direset.');
+    }
 }

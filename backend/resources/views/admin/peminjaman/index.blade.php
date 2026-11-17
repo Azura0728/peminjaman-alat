@@ -22,7 +22,7 @@
         <div class="flex items-center gap-3 w-full md:w-auto">
             <!-- Form Search -->
             <form action="{{ route('admin.peminjaman.index') }}" method="GET" class="flex w-full md:w-80">
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama peminjam / status..."
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama, ID user, email, atau status..."
                     class="w-full px-3 py-2 text-sm border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <button type="submit" class="bg-gray-800 hover:bg-gray-900 text-white px-4 py-2 text-sm font-semibold rounded-r-lg transition">
                     Cari
@@ -57,8 +57,14 @@
             <tbody class="text-gray-700 text-sm">
                 @forelse($peminjamans as $peminjaman)
                     <tr class="hover:bg-gray-50 transition align-top">
-                        <td class="py-3 px-4 border-b font-medium text-gray-900">
-                            {{ $peminjaman->user->name ?? 'User Dihapus' }}
+                        <td class="py-3 px-4 border-b">
+                            @if($peminjaman->user)
+                                <span class="block font-medium text-gray-900">{{ $peminjaman->user->name }}</span>
+                                <span class="mt-1 block text-xs text-gray-500">ID User: #{{ $peminjaman->user->id }}</span>
+                                <span class="block text-xs text-gray-500">{{ $peminjaman->user->email }}</span>
+                            @else
+                                <span class="font-medium text-gray-900">User Dihapus</span>
+                            @endif
                         </td>
                         <td class="py-3 px-4 border-b">
                             <ul class="list-disc list-inside space-y-1">

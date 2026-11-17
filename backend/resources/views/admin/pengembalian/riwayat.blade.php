@@ -15,7 +15,7 @@
         <div class="p-5 border-b border-gray-200 bg-gray-50 flex justify-between items-center gap-4">
             <h3 class="text-lg font-bold text-gray-800">Data Pengembalian</h3>
             <form action="{{ route('admin.pengembalian.riwayat') }}" method="GET" class="flex">
-                <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama peminjam/kondisi..." class="px-3 py-2 text-sm border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama, ID user, email, atau kondisi..." class="px-3 py-2 text-sm border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <button type="submit" class="bg-gray-800 hover:bg-gray-900 text-white px-4 py-2 text-sm font-semibold rounded-r-lg">Cari</button>
             </form>
         </div>
@@ -27,7 +27,15 @@
                 <tbody class="text-gray-700 text-sm">
                     @forelse($pengembalians as $p)
                         <tr class="hover:bg-gray-50 transition">
-                            <td class="py-3 px-4 border-b font-medium">{{ $p->peminjaman->user->name ?? '-' }}</td>
+                            <td class="py-3 px-4 border-b">
+                                @if($p->peminjaman->user)
+                                    <span class="block font-medium">{{ $p->peminjaman->user->name }}</span>
+                                    <span class="mt-1 block text-xs text-gray-500">ID User: #{{ $p->peminjaman->user->id }}</span>
+                                    <span class="block text-xs text-gray-500">{{ $p->peminjaman->user->email }}</span>
+                                @else
+                                    <span class="font-medium">-</span>
+                                @endif
+                            </td>
                             <td class="py-3 px-4 border-b">
                                 @forelse($p->peminjaman->detailPinjams as $d)
                                     <span class="text-xs bg-gray-200 px-1.5 py-0.5 rounded">{{ $d->alat->nama_alat ?? 'alat tidak tersedia' }}</span>

@@ -27,7 +27,11 @@
             <a href="{{ route('admin.users.index') }}" class="text-sm text-gray-500 hover:text-gray-800">&larr; Kembali ke Daftar User</a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm border-t border-gray-100 pt-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 text-sm border-t border-gray-100 pt-4">
+            <div>
+                <p class="text-gray-500">ID User</p>
+                <p class="font-medium text-gray-800">#{{ $user->id }}</p>
+            </div>
             <div>
                 <p class="text-gray-500">Email</p>
                 <p class="font-medium text-gray-800">{{ $user->email }}</p>

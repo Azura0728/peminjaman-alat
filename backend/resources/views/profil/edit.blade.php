@@ -15,6 +15,9 @@
     @if(session('success'))
         <div class="mb-4 bg-emerald-50 border border-emerald-200 text-emerald-800 p-4 rounded-lg shadow-sm text-sm">{{ session('success') }}</div>
     @endif
+    @if(session('error'))
+        <div class="mb-4 bg-red-50 border border-red-200 text-red-800 p-4 rounded-lg shadow-sm text-sm">{{ session('error') }}</div>
+    @endif
 
     <div class="flex items-center gap-4 mb-6">
         @if($user->foto)
@@ -76,5 +79,16 @@
 
         <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition">Simpan Perubahan</button>
     </form>
+    @if($user->foto)
+        <form action="{{ route('profil.foto.reset') }}" method="POST" class="mt-3"
+            onsubmit="return confirm('Yakin ingin menghapus foto profil?')">
+            @csrf
+            @method('DELETE')
+            <button type="submit"
+                class="w-full rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-100">
+                Reset Foto Profil
+            </button>
+        </form>
+    @endif
 </div>
 @endsection

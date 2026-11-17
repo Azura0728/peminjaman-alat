@@ -14,13 +14,21 @@ trait PeminjamanActions
     // 1. Menampilkan daftar peminjaman
     public function indexPeminjaman(Request $request)
     {
-        $search = $request->input('search');
+        $search = trim((string) $request->input('search', ''));
 
         $peminjamans = Peminjaman::with(['user', 'detailPinjams.alat'])
-            ->when($search, function ($query, $search) {
-                return $query->where('status', 'like', "%{$search}%")
-                    ->orWhereHas('user', function ($q) use ($search) {
-                        $q->where('name', 'like', "%{$search}%");
+            ->when($search !== '', function ($query) use ($search) {
+                return $query->where(function ($query) use ($search) {
+                    $query->where('status', 'like', "%{$search}%")
+                        ->orWhereHas('user', function ($q) use ($search) {
+                            $q->where('name', 'like', "%{$search}%")
+                                ->orWhere('email', 'like', "%{$search}%");
+
+                            $userId = ltrim($search, '#');
+                            if (ctype_digit($userId)) {
+                                $q->orWhere('id', (int) $userId);
+                            }
+                        });
                     });
             })
             ->latest()
